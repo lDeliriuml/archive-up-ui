@@ -1,0 +1,24 @@
+<div class="d-flex justify-content-between px-2">
+  <h4>{{'TABLE.PROGRAM-JOURNAL.TITLE' | translate}}:</h4>
+</div>
+@let pJournalSearch = programJournalSearch();
+<div class="d-flex flex-column flex-grow-1 overflow-auto table-config">
+  <app-filter-for-journal [programJournalSearch]="pJournalSearch"
+                          (programJournalSearchChange)="changeProgramJournalSearch($event)"></app-filter-for-journal>
+  <avi-table class="d-flex flex-column overflow-auto flex-grow-1"
+             [tableSize]="TABLE_SIZE.Small"
+             [objectListInput]="programJournalViewList()"
+             [objectShowFieldListInput]="programJournalViewFieldList()"
+             [searchObjectInput]="pJournalSearch"
+             [selectedObjectInput]="selectedProgramJournalView()"
+             [textIfObjectListIsEmptyInput]="programJournalViewTextTable()"
+             (selectedObjectOutput)="selectProgramJournal($event)"
+             (searchObjectChange)="changeProgramJournalSearch($event)"
+             (reloadTable)="resetAndReloadProgramJournalTable()"
+  ></avi-table>
+</div>
+<avi-table-paginator class="d-flex justify-content-center"
+                     [searchObject]="pJournalSearch"
+                     [totalFoundedObjects]="programJournalViewTotalFounded()"
+                     [pageSizeList]="programJournalPageSizeList"
+                     (searchObjectChange)="changeProgramJournalSearch($event)"></avi-table-paginator>

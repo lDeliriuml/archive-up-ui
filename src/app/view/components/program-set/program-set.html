@@ -1,0 +1,135 @@
+@let hideTooltip = tooltipIsHide();
+@let selectedProgramSetTmp = selectedProgramSet();
+@let selectedProgramSetViewTmp = selectedProgramSetView();
+<div class="d-flex justify-content-between px-2">
+  <h4 class="m-0 p-0 align-content-center">&nbsp;{{'TABLE.PROGRAM-SET.TITLE' | translate}}:&nbsp;</h4>
+  <div class="d-flex gap-3">
+    @let tooltipPrefix = 'SHARED.TOOLTIP.BUTTON.';
+    @let tooltipSuffix = 'TOOLTIP.BUTTON.PROGRAM-SET';
+    <i class="bi bi-eye fs-4 i-button-config"
+       type="button"
+       [ngbTooltip]="(tooltipPrefix + DialogModeEnum.VIEW | translate) + ' ' + (tooltipSuffix | translate)"
+       [openDelay]="openTooltipDelay"
+       [closeDelay]="closeTooltipDelay"
+       [disableTooltip]="hideTooltip"
+       [class.disabled]="!selectedProgramSetTmp"
+       (click)="onActionProgramSet(DialogModeEnum.VIEW, selectedProgramSetTmp)"></i>
+    <i *aviAuthAccess="[UserRoleAppEnum.ADMIN_OMIRUP, UserRoleAppEnum.OMIRUP]"
+       class="bi bi-plus-square fs-4 i-button-config"
+       type="button"
+       [ngbTooltip]="(tooltipPrefix + DialogModeEnum.CREATE | translate) + ' ' + (tooltipSuffix | translate)"
+       [openDelay]="openTooltipDelay"
+       [closeDelay]="closeTooltipDelay"
+       [disableTooltip]="hideTooltip"
+       (click)="onActionProgramSet(DialogModeEnum.CREATE)"></i>
+    <i *aviAuthAccess="[UserRoleAppEnum.ADMIN_OMIRUP, UserRoleAppEnum.OMIRUP]"
+       class="bi bi-copy fs-4 i-button-config"
+       type="button"
+       [ngbTooltip]="(tooltipPrefix + DialogModeEnum.COPY | translate) + ' ' + (tooltipSuffix | translate)"
+       [openDelay]="openTooltipDelay"
+       [closeDelay]="closeTooltipDelay"
+       [disableTooltip]="hideTooltip"
+       [class.disabled]="!selectedProgramSetTmp"
+       (click)="onActionProgramSet(DialogModeEnum.COPY, selectedProgramSetTmp)"></i>
+    <i *aviAuthAccess="[UserRoleAppEnum.ADMIN_OMIRUP, UserRoleAppEnum.OMIRUP, UserRoleAppEnum.OPERATOR]"
+       class="bi bi-pencil-square fs-4 i-button-config"
+       type="button"
+       [ngbTooltip]="(tooltipPrefix + DialogModeEnum.EDIT | translate) + ' ' + (tooltipSuffix | translate)"
+       [openDelay]="openTooltipDelay"
+       [closeDelay]="closeTooltipDelay"
+       [disableTooltip]="hideTooltip"
+       [class.disabled]="!selectedProgramSetTmp"
+       (click)="onActionProgramSet(DialogModeEnum.EDIT, selectedProgramSetTmp)"></i>
+    <i *aviAuthAccess="[UserRoleAppEnum.ADMIN_OMIRUP, UserRoleAppEnum.OMIRUP, UserRoleAppEnum.OPERATOR]"
+       class="bi bi-download fs-4 i-button-config"
+       type="button"
+       [ngbTooltip]="(tooltipPrefix + DialogModeEnum.DOWNLOAD | translate) + ' ' + (tooltipSuffix | translate)"
+       [openDelay]="openTooltipDelay"
+       [closeDelay]="closeTooltipDelay"
+       [disableTooltip]="hideTooltip"
+       [class.disabled]="!selectedProgramSetTmp"
+       (click)="onActionProgramSet(DialogModeEnum.DOWNLOAD, selectedProgramSetTmp)"></i>
+    <i *aviAuthAccess="[UserRoleAppEnum.ADMIN_OMIRUP]"
+       class="bi bi-trash fs-4 text-danger i-button-config"
+       type="button"
+       [ngbTooltip]="(tooltipPrefix + DialogModeEnum.DELETE | translate) + ' ' + (tooltipSuffix | translate)"
+       [openDelay]="openTooltipDelay"
+       [closeDelay]="closeTooltipDelay"
+       [disableTooltip]="hideTooltip"
+       [class.disabled]="!selectedProgramSetTmp"
+       (click)="onActionProgramSet(DialogModeEnum.DELETE, selectedProgramSetTmp)"></i>
+  </div>
+</div>
+
+@let programSetSearchTmp = programSetSearch();
+<div class="d-flex flex-column flex-grow-1 overflow-auto table-config">
+  <ng-template #contextMenuTemplate>
+    @let buttonPrefix = 'SHARED.BUTTON.';
+    <div class="dropdown-menu show ddm-config fs-{{fontSize()}}-cm-config"
+         (click)="$event.stopPropagation()"
+         (dblclick)="$event.stopPropagation()"
+         (contextmenu)="$event.stopPropagation(); $event.preventDefault()">
+      <div class="text-center px-3 disable-highlight-text text-nowrap">{{'CONTEXTMENU.PROGRAM-SET' | translate:{value: selectedProgramSetViewTmp?.id} }}</div>
+      <div class="dropdown-divider"></div>
+      <button ngbDropdownItem
+              (click)="onActionProgramSet(DialogModeEnum.VIEW, selectedProgramSetTmp); tablePS.onHiddenContextMenu()">
+        <i class="bi bi-eye"></i> {{(buttonPrefix + DialogModeEnum.VIEW | translate)}}</button>
+      <button *aviAuthAccess="[UserRoleAppEnum.ADMIN_OMIRUP, UserRoleAppEnum.OMIRUP]"
+              ngbDropdownItem
+              (click)="onActionProgramSet(DialogModeEnum.CREATE); tablePS.onHiddenContextMenu()">
+        <i class="bi bi-plus-square"></i> {{(buttonPrefix + DialogModeEnum.CREATE | translate)}}</button>
+      <button *aviAuthAccess="[UserRoleAppEnum.ADMIN_OMIRUP, UserRoleAppEnum.OMIRUP]"
+              ngbDropdownItem
+              (click)="onActionProgramSet(DialogModeEnum.COPY, selectedProgramSetTmp); tablePS.onHiddenContextMenu()">
+        <i class="bi bi-copy"></i> {{(buttonPrefix + DialogModeEnum.COPY | translate)}}</button>
+      <button *aviAuthAccess="[UserRoleAppEnum.ADMIN_OMIRUP, UserRoleAppEnum.OMIRUP, UserRoleAppEnum.OPERATOR]"
+              ngbDropdownItem
+              (click)="onActionProgramSet(DialogModeEnum.EDIT, selectedProgramSetTmp); tablePS.onHiddenContextMenu()">
+        <i class="bi bi-pencil-square"></i> {{(buttonPrefix + DialogModeEnum.EDIT | translate)}}</button>
+      <button *aviAuthAccess="[UserRoleAppEnum.ADMIN_OMIRUP, UserRoleAppEnum.OMIRUP, UserRoleAppEnum.OPERATOR]"
+              ngbDropdownItem
+              (click)="onActionProgramSet(DialogModeEnum.DOWNLOAD, selectedProgramSetTmp); tablePS.onHiddenContextMenu()">
+        <i class="bi bi-download"></i> {{(buttonPrefix + DialogModeEnum.DOWNLOAD | translate)}}</button>
+      <button *aviAuthAccess="[UserRoleAppEnum.ADMIN_OMIRUP]"
+              class="text-danger"
+              ngbDropdownItem
+              (click)="onActionProgramSet(DialogModeEnum.DELETE, selectedProgramSetTmp); tablePS.onHiddenContextMenu()">
+        <i class="bi bi-trash text-danger"></i> {{(buttonPrefix + DialogModeEnum.DELETE | translate)}}</button>
+    </div>
+  </ng-template>
+  <app-filter-for-set [programSetSearch]="programSetSearchTmp"
+                      (programSetSearchChange)="changeProgramSetSearch($event)"></app-filter-for-set>
+  <app-table-filter-for-set [fieldList]="programSetViewFieldList()"
+                            [searchObject]="programSetSearch()"
+                            [tableFilterMap]="tableFilterMap()"
+                            (tableFilterMapChange)="change($event)"
+  ></app-table-filter-for-set>
+  <avi-table #tablePS
+             class="d-flex flex-column overflow-auto flex-grow-1 fs-{{fontSize()}}-t-config"
+             [tableSize]="TABLE_SIZE.Small"
+             [objectListInput]="programSetViewList()"
+             [objectShowFieldListInput]="programSetViewFieldList()"
+             [searchObjectInput]="programSetSearchTmp"
+             [selectedObjectInput]="selectedProgramSetViewTmp"
+             [textIfObjectListIsEmptyInput]="programSetViewTextTable()"
+             [contextMenuTemplate]="contextMenuTemplate"
+             [tableFilterMap]="tableFilterMap()"
+             (selectedObjectOutput)="onSelectProgramSetView($event)"
+             (searchObjectChange)="changeProgramSetSearch($event)"
+             (reloadTable)="resetAndReloadProgramSetTable()"
+  ></avi-table>
+</div>
+@if (programSetSearchTmp) {
+  <avi-table-paginator class="d-flex justify-content-center"
+                       [searchObject]="programSetSearchTmp"
+                       [totalFoundedObjects]="programSetViewTotalFounded()"
+                       [pageSizeList]="programSetPageSizeList"
+                       (searchObjectChange)="changeProgramSetSearch($event)"></avi-table-paginator>
+}
+
+
+
+
+
+
+

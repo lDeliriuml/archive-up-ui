@@ -1,0 +1,62 @@
+@let uuid = uniqId();
+@let tKey = 'INPUT.PROGRAM-SET';
+<ng-template #ddmNumber let-field="field" let-value="value">
+  <avi-number-input class="col"
+                    [uniqId]="uuid"
+                    [translateKey]="tKey"
+                    [fieldName]="field"
+                    [fieldValue]="value ?? null"
+                    [isSmall]="true"></avi-number-input>
+  <ng-container *ngTemplateOutlet="ddmAction; context: {field: field}"></ng-container>
+</ng-template>
+<ng-template #ddmText let-field="field" let-value="value">
+      <avi-text-input class="col"
+                      [uniqId]="uuid"
+                      [translateKey]="tKey"
+                      [fieldName]="field"
+                      [fieldValue]="value ?? null"
+                      [isSmall]="true"></avi-text-input>
+  <ng-container *ngTemplateOutlet="ddmAction; context: {field: field}"></ng-container>
+</ng-template>
+<ng-template #ddmTextArea let-field="field" let-value="value">
+  <avi-text-input class="col"
+                  [uniqId]="uuid"
+                  [translateKey]="tKey"
+                  [fieldName]="field"
+                  [fieldValue]="null"
+                  [isTextArea]="true"
+                  [isSmall]="true"></avi-text-input>
+  <ng-container *ngTemplateOutlet="ddmAction; context: {field: field}"></ng-container>
+</ng-template>
+<ng-template #ddmDate let-field="field" let-value="value">
+  <avi-select-date class="col"
+                   [uniqId]="uuid"
+                   [translateKey]="tKey"
+                   [fieldName]="field"
+                   [fieldValue]="null"
+                   [isSmall]="true"></avi-select-date>
+  <ng-container *ngTemplateOutlet="ddmAction; context: {field: field}"></ng-container>
+</ng-template>
+
+
+
+<ng-template #ddmSelectOne let-field="field" let-value="value">
+  <p>SelectOne</p>
+  <ng-container *ngTemplateOutlet="ddmAction; context: {field: field}"></ng-container>
+</ng-template>
+<ng-template #ddmSelectMulti let-field="field" let-value="value">
+  <p>SelectMulti</p>
+  <ng-container *ngTemplateOutlet="ddmAction; context: {field: field}"></ng-container>
+</ng-template>
+
+<ng-template #ddmAction let-field="field" >
+  <div class="dropdown-divider"></div>
+  <div class="d-flex justify-content-evenly">
+    <button class="btn py-0 px-1 rounded-0" (click)="changeState(field, true)">Применить</button>
+    @if (tableFilterMap().get(field)?.tableFilterState === TABLE_FILTER_STATE.IsSet) {
+      <button class="btn py-0 px-1 rounded-0" (click)="changeState(field, false)">Очистить</button>
+    } @else {
+      <button class="btn py-0 px-1 rounded-0" (click)="changeState(field, false)">Отмена</button>
+    }
+  </div>
+</ng-template>

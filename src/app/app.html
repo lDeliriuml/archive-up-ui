@@ -1,0 +1,13 @@
+@if (cookieEnabled) {
+  <avi-spinner></avi-spinner>
+  <avi-notification-list></avi-notification-list>
+  <router-outlet></router-outlet>
+} @else {
+  <div class="d-flex flex-column align-items-center align-self-center text-center w-50">
+    <h1 class="text-danger text-decoration-underline text-uppercase">{{'SHARED.ATTENTION' | translate}}</h1>
+    <h1>{{'SHARED.COOKIE-OF' | translate}}</h1>
+  </div>
+}
+
+
+

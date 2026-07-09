@@ -1,0 +1,48 @@
+@let selectedTabTmp = selectedTab();
+@let hideTooltip = tooltipIsHide();
+<section class="d-flex flex-column gap-1 overflow-auto m-1 flex-grow-1 nav-table-config">
+  <div class="d-flex">
+    <ng-container>
+      <button class="tabs-config cursor-pointer"
+              [class.active-tab]="selectedTabTmp === TableTypeEnum.UP"
+              (click)="onClickTab(TableTypeEnum.UP)">
+        <span class="invisible"></span>
+        <span>{{'TABS.ARCHIVE-UP.TITLE' | translate}}</span>
+        <i type="button" class="bi bi-fonts fs-4 font-config i-button-config"
+           [class.invisible]="selectedTabTmp !== TableTypeEnum.UP"
+           ngbTooltip="{{'SHARED.TOOLTIP.BUTTON.FONT' | translate}}&nbsp;{{'TOOLTIP.BUTTON.FOR-TABLE-ARCHIVE-UP' | translate}}"
+           [openDelay]="openTooltipDelay"
+           [closeDelay]="closeTooltipDelay"
+           [disableTooltip]="hideTooltip"
+           (click)="changeFontSizeArchiveUp()">
+          <i class="bi bi-{{fontSizeArchiveUp()}}-square i-size-config"></i>
+        </i>
+      </button>
+      <ng-template #tabUP>
+        <app-archive-up class="d-flex h-100 overflow-auto"></app-archive-up>
+      </ng-template>
+    </ng-container>
+    <ng-container *aviAuthAccess="[UserRoleAppEnum.ADMIN_OMIRUP, UserRoleAppEnum.ADMIN_TOCHPU]">
+      <button class="tabs-config cursor-ban"
+              [class.active-tab]="selectedTabTmp === TableTypeEnum.HISTORY"
+              (click)="onClickTab(TableTypeEnum.HISTORY)">
+        <span class="invisible"></span>
+        <span>{{'TABS.ARCHIVE-UP-JOURNAL.TITLE' | translate}}</span>
+        <i type="button" class="bi bi-fonts fs-4 font-config i-button-config"
+           [class.invisible]="selectedTabTmp !== TableTypeEnum.HISTORY"
+           ngbTooltip="{{'SHARED.TOOLTIP.BUTTON.FONT' | translate}}&nbsp;{{'TOOLTIP.BUTTON.FOR-TABLE-ARCHIVE-UP-JOURNAL' | translate}}"
+           [openDelay]="openTooltipDelay"
+           [closeDelay]="closeTooltipDelay"
+           [disableTooltip]="hideTooltip"
+           (click)="changeFontSizeActionJournalUp()">
+          <i class="bi bi-{{fontSizeActionJournalUp()}}-square i-size-config"></i>
+        </i>
+      </button>
+      <ng-template #tabHistory>
+        <app-archive-up-journal class="d-flex flex-column h-100 overflow-auto"></app-archive-up-journal>
+      </ng-template>
+    </ng-container>
+  </div>
+  <!--  Отображение одного из шаблонов из секции основных таблиц  -->
+  <ng-container [ngTemplateOutlet]="getTabTemplateRef()"></ng-container>
+</section>

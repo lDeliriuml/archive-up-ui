@@ -1,0 +1,23 @@
+.accordion-button {
+  border: none;
+  border-radius: 3px !important;
+  background-color: var(--ligth-smoke-white-color);
+  &:focus {
+    box-shadow: none;
+  }
+}
+.accordion-config {
+  border-radius: 3px;
+}
+.filter-is-set-config {
+  background-color: var(--light-tomato-color);
+}
+.clear-all-button-config {
+  transform: scale(1.3) translateY(1px);
+  &:hover {
+    transform: scale(1.6) translateY(1px);
+  }
+  &:active {
+    transform: scale(1.5) translateY(1px);
+  }
+}

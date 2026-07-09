@@ -1,0 +1,39 @@
+.nav-table-config {
+  min-width: 650px;
+  border-radius: 5px;
+  background-color: white;
+  box-shadow: 5px 5px 10px lightgrey;
+  padding: 1px;
+}
+
+.tabs-config {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  font-weight: 500;
+  font-size: 1.75rem;
+  border: 1px dotted rgba(111, 111, 111, 0.2);
+  border-bottom: 1px solid black;
+  border-top-left-radius: 5px;
+  border-top-right-radius: 5px;
+  background-color: white;
+  color: lightgrey;
+}
+.tabs-config:hover {
+  background-color: rgba(111, 111, 111, 0.09);
+}
+.active-tab {
+  border: 1px solid black;
+  border-bottom: 0;
+  color: black;
+  font-weight: bolder;
+}
+.i-size-config {
+  position: relative;
+  top: 0;
+  right: 8px;
+  font-size: 10px;
+}
+.font-config {
+  color: var(--primary-color)
+}

@@ -1,0 +1,122 @@
+<!--иконка для сброса фильтра (только роль разработчик)-->
+<ng-template #iReload>
+  <i *aviAuthAccess
+     class="bi bi-arrow-clockwise fw-bold i-reload-config"
+     type="button"
+     [ngbTooltip]="tooltipText + 'RESET-RELOAD-TABLE' | translate"
+     [openDelay]="openTooltipDelay"
+     [closeDelay]="closeTooltipDelay"
+     [disableTooltip]="hideTooltip"
+     (click)="onReloadTable()"></i>
+</ng-template>
+@let tooltipText = 'SHARED.TOOLTIP.BUTTON.';
+@let error = errorRequiredParameters();
+@let currentObjectList = objectList();
+@let selectedObjectTmp = selectedObjectInput();
+@let contextMenuT = contextMenuTemplate();
+@let hideTooltip = tooltipIsHide();
+<!--отображение контекстного меню в точке щелчка ЛКМ-->
+@if (showContextMenu() && contextMenuT) {
+  @let position = positionContextMenu();
+  <div class="contextmenu-config"
+       aviCloseContextmenu
+       [style.left.px]="position.x"
+       [style.top.px]="position.y"
+       (outside)="onHiddenContextMenu()">
+    <ng-container *ngTemplateOutlet="contextMenuT; context: {$implicit: selectedObjectTmp}"></ng-container>
+  </div>
+}
+
+@if (error) {
+  <div class="fs-5 text-center text-danger">
+    {{error}}
+    <ng-container *ngTemplateOutlet="iReload"></ng-container>
+  </div>
+} @else {
+  <div class="table-responsive h-100">
+    <table class="table table-hover table-bordered mb-0 {{tableSize()}}">
+      @let objectShowFieldList = objectShowFieldListInput();
+      <thead>
+        <tr>
+          @for (field of objectShowFieldList; track field) {
+            @let ftFilter = tableFilterMap().get(field);
+            <th class="disable-highlight-text align-content-start">
+              <div class="d-flex justify-content-between cursor-pointer show-filter"
+                   (click)="onSort(field)">
+                <div class="d-flex">
+                  <span class="text-truncate align-text-top pe-1"
+                        [ngbTooltip]="tooltipText + 'CHANGE-SORT' | translate"
+                        [openDelay]="openTooltipDelay"
+                        [closeDelay]="closeTooltipDelay"
+                        [disableTooltip]="hideTooltip">
+                  {{'TABLE.VIEW.' + field.toUpperCase() | translate }}
+                </span>
+                  <i class="bi i-sort-config align-middle cursor-pointer {{currentSortDirectionIconClass()}}"
+                     [class.active]="currentSortColumn() === field.trim()"
+                     [ngbTooltip]="tooltipText + 'SORT-' + currentSortDirection().toUpperCase() | translate"
+                     [openDelay]="openTooltipDelay"
+                     [closeDelay]="closeTooltipDelay"
+                     [disableTooltip]="hideTooltip">
+                  </i>
+                </div>
+                @if (ftFilter?.tableFilterState !== TABLE_FILTER_STATE.None) {
+                  <div #ddmFilterField="ngbDropdown"
+                       container="body"
+                       ngbDropdown>
+                    <i class="bi i-filter-config"
+                       [class.bi-funnel]="ftFilter?.tableFilterState === TABLE_FILTER_STATE.NotSet"
+                       [class.bi-funnel-fill]="ftFilter?.tableFilterState === TABLE_FILTER_STATE.IsSet"
+                       [class.active]="ddmFilterField.isOpen()"
+                       ngbDropdownToggle
+                       type="button"
+                       [ngbTooltip]="tooltipText + 'ADD-FILTER' | translate"
+                       [openDelay]="openTooltipDelay"
+                       [closeDelay]="closeTooltipDelay"
+                       [disableTooltip]="hideTooltip"
+                       (click)="$event.preventDefault(); $event.stopPropagation()">
+                    </i>
+                    <div class="p-2 ddm-config" ngbDropdownMenu>
+                      <ng-container *ngTemplateOutlet="ftFilter?.template; context: {
+                        field: ftFilter?.fieldName,
+                        value: ftFilter?.data?.value,
+                        list: ftFilter?.data?.list }"></ng-container>
+                    </div>
+                  </div>
+                }
+              </div>
+            </th>
+          }
+        </tr>
+      </thead>
+      <tbody>
+        @for (object of currentObjectList; track object.id; let index = $index) {
+          <tr #trInBody
+              class="cursor-pointer {{getRowClasses(object)}}"
+              [tabIndex]="0"
+              (keydown.arrowUp)="$event.preventDefault(); moveRowFocusUp(index)"
+              (keydown.arrowDown)="$event.preventDefault(); moveRowFocusDown(index)"
+              (keydown.enter)="onSelectObject(object)"
+              (contextmenu)="onShowContextMenu($event, object)"
+              (click)="onSelectObject(object)"
+              (dblclick)="onSelectAndViewObject(object)">
+            @for (field of objectShowFieldList; track field) {
+              <td class="text-truncate"
+                  [class.data-cell-config]="tableFilterMap().get(field)?.tableFilterState === TABLE_FILTER_STATE.IsSet">
+                <span>{{getTextForCell(object[field])}}</span>
+              </td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+    @if (currentObjectList.length === 0) {
+      <div class="fs-5 text-center text-warning">
+        {{textInfo()}}
+        <ng-container *ngTemplateOutlet="iReload"></ng-container>
+      </div>
+    }
+  </div>
+}
+
+
+

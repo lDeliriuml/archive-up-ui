@@ -1,0 +1,29 @@
+.table-config {
+  border: 1px solid;
+  border-radius: 3px;
+  margin-bottom: 30px;
+}
+
+i {
+  &.disabled {
+    color: lightgrey!important;
+    cursor: default;
+    pointer-events: none;
+  }
+  &:not(.disabled) {
+    &:hover {
+      transform: scale(1.3);
+    }
+    &:active {
+      transform: scale(1.2);
+    }
+  }
+}
+
+.filter-space-config {
+  height: 30px;
+  background-color: var(--ligth-smoke-white-color);
+}
+.paginator-space-config {
+  height: 30px;
+}

@@ -1,0 +1,128 @@
+<ng-template #numberInput let-fieldName="fieldName">
+  <avi-number-input class="col"
+                    [uniqId]="uuid"
+                    [translateKey]="tKey"
+                    [fieldName]="fieldName"
+                    [fieldValue]="getFcValue(fieldName)"
+                    [isDisabled]="getFcDisabled(fieldName)"
+                    [isRequired]="getFcRequired(fieldName)"
+                    [isSmall]="true"
+                    (fieldValueChange)="setFcValue(fieldName, $event)"></avi-number-input>
+</ng-template>
+<ng-template #textInput let-fieldName="fieldName" let-optionalButtons="optionalButtons" let-isTextArea="isTextArea">
+  <avi-text-input class="col"
+                  [uniqId]="uuid"
+                  [translateKey]="tKey"
+                  [fieldName]="fieldName"
+                  [fieldValue]="getFcValue(fieldName)"
+                  [isDisabled]="getFcDisabled(fieldName)"
+                  [isRequired]="getFcRequired(fieldName)"
+                  [isSmall]="true"
+                  [isTextArea]="isTextArea ?? false"
+                  [optionalButtons]="optionalButtons ?? []"
+                  (fieldValueChange)="setFcValue(fieldName, $event)"></avi-text-input>
+</ng-template>
+<ng-template #selectDate let-fieldName="fieldName">
+  <avi-select-date class="col"
+                   [uniqId]="uuid"
+                   [translateKey]="tKey"
+                   [fieldName]="fieldName"
+                   [fieldValue]="getFcValue(fieldName)"
+                   [isDisabled]="getFcDisabled(fieldName)"
+                   [isRequired]="getFcRequired(fieldName)"
+                   [isSmall]="true"
+                   (fieldValueChange)="setFcValue(fieldName, $event)"></avi-select-date>
+</ng-template>
+<div class="modal-header justify-content-center dialog-header-config">
+  <h3 class="m-0 text-center">{{'DIALOG.PROGRAM.' + dialogMode | translate}}</h3>
+</div>
+<div class="modal-body dialog-body-config">
+  @let uuid = uniqId();
+  @let tKey = 'INPUT.PROGRAM';
+  <form class="d-flex flex-column gap-2" [formGroup]="fgProgram">
+    <div class="d-flex justify-content-between align-items-end gap-3">
+      <ng-container *ngTemplateOutlet="numberInput;
+              context: {fieldName:  FgProgramEnum.ID}"></ng-container>
+      <ng-container *ngTemplateOutlet="numberInput;
+              context: {fieldName:  FgProgramEnum.VERSIONNUMBER}"></ng-container>
+      <ng-container *ngTemplateOutlet="numberInput;
+              context: {fieldName:  FgProgramEnum.ESTIMATEDTIME}"></ng-container>
+      <ng-container *ngTemplateOutlet="textInput;
+              context: {fieldName:  FgProgramEnum.PROGRAMNAME}"></ng-container>
+    </div>
+    <div class="d-flex justify-content-between align-items-end gap-3">
+      <ng-container *ngTemplateOutlet="selectDate;
+              context: {fieldName:  FgProgramEnum.DEVELOPMENTDATE}"></ng-container>
+      <ng-container *ngTemplateOutlet="selectDate;
+              context: {fieldName:  FgProgramEnum.APPROVEMENTDATE}"></ng-container>
+      <ng-container *ngTemplateOutlet="selectDate;
+              context: {fieldName:  FgProgramEnum.CREATEDAT}"></ng-container>
+      <ng-container *ngTemplateOutlet="selectDate;
+              context: {fieldName:  FgProgramEnum.MODIFIEDAT}"></ng-container>
+    </div>
+    <div class="d-flex justify-content-between align-items-end gap-3">
+      <ng-container *ngTemplateOutlet="textInput;
+              context: {fieldName:  FgProgramEnum.FILENAME}"></ng-container>
+      <ng-container *ngTemplateOutlet="textInput;
+              context: {fieldName:  FgProgramEnum.ORIGINALFILENAME}"></ng-container>
+      <ng-container *ngTemplateOutlet="textInput;
+              context: {fieldName:  FgProgramEnum.CERTIFICATEFILENAME}"></ng-container>
+      <ng-container *ngTemplateOutlet="textInput;
+              context: {fieldName:  FgProgramEnum.ORIGINALCERTIFICATEFILENAME}"></ng-container>
+    </div>
+    <div class="d-flex justify-content-between align-items-end gap-3">
+      <ng-container *ngTemplateOutlet="textInput;
+              context: {fieldName:  FgProgramEnum.DESCRIPTION, isTextArea: true}"></ng-container>
+    </div>
+    <p class="text-end m-0 disable-highlight-text">{{'SHARED.INPUT.REQUIRED-INPUT-FIELDS' | translate}}</p>
+  </form>
+</div>
+<div class="modal-footer dialog-footer-config justify-content-end gap-1">
+  @let isChangeFg = isChangeFgProgram();
+  @let inProgressTmp = inProgress();
+  @switch (dialogMode) {
+<!--    @case (DialogModeEnum.ADD) {-->
+<!--      <button class="btn btn-success border-dark"-->
+<!--              [class.btn-outline-secondary]="fgProgramSet.invalid"-->
+<!--              [disabled]="fgProgramSet.invalid || inProgressTmp"-->
+<!--              (click)="onAdd()">{{'SHARED.BUTTON.ADD' | translate}}</button>-->
+<!--    }-->
+<!--    @case (DialogModeEnum.COPY) {-->
+<!--      <button class="btn btn-success border-dark"-->
+<!--              [class.btn-outline-secondary]="fgProgramSet.invalid"-->
+<!--              [disabled]="fgProgramSet.invalid || inProgressTmp"-->
+<!--              (click)="onAdd()">{{'SHARED.BUTTON.SAVE' | translate}}</button>-->
+<!--    }-->
+<!--    @case (DialogModeEnum.CREATE) {-->
+<!--      <button class="btn btn-success border-dark"-->
+<!--              [class.btn-outline-secondary]="fgProgramSet.invalid"-->
+<!--              [disabled]="fgProgramSet.invalid || inProgressTmp"-->
+<!--              (click)="onAdd()">{{'SHARED.BUTTON.CREATE' | translate}}</button>-->
+<!--    }-->
+    @case (DialogModeEnum.EDIT) {
+      <button *aviAuthAccess="[UserRoleAppEnum.ADMIN_OMIRUP, UserRoleAppEnum.OMIRUP, UserRoleAppEnum.OPERATOR]"
+              class="btn btn-success border-dark"
+              [class.btn-outline-secondary]="fgProgram.invalid || !isChangeFg"
+              [disabled]="this.fgProgram.invalid || inProgressTmp || !isChangeFg"
+              (click)="onClickEdit()">{{'SHARED.BUTTON.SAVE' | translate}}</button>
+    }
+    @case (DialogModeEnum.DOWNLOAD) {
+      <button *aviAuthAccess="[UserRoleAppEnum.ADMIN_OMIRUP]"
+              class="btn btn-info border-dark"
+              [disabled]="this.fgProgram.invalid || inProgressTmp"
+              (click)="onClickDownload()">{{'BUTTON.DOWNLOAD-CERT' | translate}}</button>
+      <button *aviAuthAccess="[UserRoleAppEnum.ADMIN_OMIRUP, UserRoleAppEnum.OMIRUP, UserRoleAppEnum.OPERATOR]"
+              class="btn btn-info border-dark"
+              [disabled]="this.fgProgram.invalid || inProgressTmp"
+              (click)="onClickDownload(true)">{{'BUTTON.DOWNLOAD-UP' | translate}}</button>
+    }
+<!--    @case (DialogModeEnum.DELETE) {-->
+<!--      <button class="btn btn-danger border-dark"-->
+<!--              [disabled]="inProgressTmp"-->
+<!--              (click)="onClickDelete()">{{'SHARED.BUTTON.DELETE' | translate}}</button>-->
+<!--    }-->
+  }
+  <button class="btn btn-secondary border-dark"
+          ngbAutofocus
+          (click)="onClickCancel()">{{'SHARED.BUTTON.CANCEL' | translate}}</button>
+</div>

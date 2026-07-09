@@ -1,0 +1,131 @@
+@let selectedProgramSetTmp = selectedProgramSet();
+@let selectedProgramTmp = selectedProgram();
+@let selectedProgramViewTmp = selectedProgramView();
+@let programViewListTmp = programViewList();
+@let hideTooltip = tooltipIsHide();
+<div class="d-flex justify-content-between px-2">
+  <h4 class="m-0 p-0 align-content-center">{{'TABLE.PROGRAM.TITLE' | translate}}:</h4>
+  @if (selectedProgramSetTmp) {
+    <div class="d-flex gap-3">
+      @let tooltipPrefix = 'SHARED.TOOLTIP.BUTTON.';
+      @let tooltipSuffix = 'TOOLTIP.BUTTON.PROGRAM';
+      <i class="bi bi-eye fs-4 i-button-config"
+         type="button"
+         [ngbTooltip]="(tooltipPrefix + DialogModeEnum.VIEW | translate) + ' ' + ('TOOLTIP.BUTTON.PROGRAM' | translate)"
+         [openDelay]="openTooltipDelay"
+         [closeDelay]="closeTooltipDelay"
+         [disableTooltip]="hideTooltip"
+         [class.disabled]="!selectedProgramTmp"
+         (click)="onActionProgram(DialogModeEnum.VIEW, selectedProgramTmp)"></i>
+      <i *aviAuthAccess="[UserRoleAppEnum.ADMIN_OMIRUP, UserRoleAppEnum.OMIRUP, UserRoleAppEnum.OPERATOR]"
+         class="bi bi-file-earmark-text fs-4 i-button-config"
+         type="button"
+         [ngbTooltip]="(tooltipPrefix + DialogModeEnum.VIEW | translate) + ' ' + ('TOOLTIP.BUTTON.PROGRAM-FILE' | translate)"
+         [openDelay]="openTooltipDelay"
+         [closeDelay]="closeTooltipDelay"
+         [disableTooltip]="hideTooltip"
+         [class.disabled]="!selectedProgramTmp"
+         (click)="onShowProgram(selectedProgramTmp)"></i>
+      <i *aviAuthAccess="[UserRoleAppEnum.ADMIN_OMIRUP, UserRoleAppEnum.OMIRUP]"
+         class="bi bi-filetype-json fs-4 i-button-config"
+         type="button"
+         [ngbTooltip]="(tooltipPrefix + DialogModeEnum.VIEW | translate) + ' ' + ('TOOLTIP.BUTTON.CERTIFICATE-FILE' | translate)"
+         [openDelay]="openTooltipDelay"
+         [closeDelay]="closeTooltipDelay"
+         [disableTooltip]="hideTooltip"
+         [class.disabled]="!selectedProgramTmp"
+         (click)="onShowCertificate(selectedProgramTmp)"></i>
+      <i *aviAuthAccess="[UserRoleAppEnum.ADMIN_OMIRUP, UserRoleAppEnum.OMIRUP, UserRoleAppEnum.OPERATOR]"
+         type="button" class="bi bi-pencil-square fs-4 i-button-config"
+         ngbTooltip="{{'SHARED.TOOLTIP.BUTTON.EDIT' | translate}}&nbsp;{{'TOOLTIP.BUTTON.PROGRAM' | translate}}"
+         [openDelay]="openTooltipDelay"
+         [closeDelay]="closeTooltipDelay"
+         [disableTooltip]="hideTooltip"
+         [class.disabled]="!selectedProgramTmp"
+         (click)="onActionProgram(DialogModeEnum.EDIT, selectedProgramTmp)"></i>
+      <i *aviAuthAccess="[UserRoleAppEnum.ADMIN_OMIRUP, UserRoleAppEnum.OMIRUP, UserRoleAppEnum.OPERATOR]"
+         type="button" class="bi bi-download fs-4 i-button-config"
+         [ngbTooltip]="(tooltipPrefix + DialogModeEnum.DOWNLOAD | translate) + ' ' + (tooltipSuffix | translate)"
+         [openDelay]="openTooltipDelay"
+         [closeDelay]="closeTooltipDelay"
+         [disableTooltip]="hideTooltip"
+         [class.disabled]="!selectedProgramTmp"
+         (click)="onActionProgram(DialogModeEnum.DOWNLOAD, selectedProgramTmp)"></i>
+
+      <!--      <i type="button" class="bi bi-plus-square fs-3 i-button-config"-->
+<!--         ngbTooltip="{{'SHARED.TOOLTIP.BUTTON.CREATE' | translate}}&nbsp;{{'TOOLTIP.BUTTON.PROGRAM' | translate}}"-->
+<!--         [openDelay]="openTooltipDelay"-->
+<!--         (click)="test(DialogModeEnum.CREATE)"></i>-->
+<!--      <i type="button" class="bi bi-copy fs-3 i-button-config"-->
+<!--         ngbTooltip="{{'SHARED.TOOLTIP.BUTTON.COPY' | translate}}&nbsp;{{'TOOLTIP.BUTTON.PROGRAM' | translate}}"-->
+<!--         [openDelay]="openTooltipDelay"-->
+<!--         [class.disabled]="!selectedProgramViewTmp"-->
+<!--         (click)="test(DialogModeEnum.COPY)"></i>-->
+
+<!--      <i type="button" class="bi bi-trash fs-3 text-danger i-button-config"-->
+<!--         ngbTooltip="{{'SHARED.TOOLTIP.BUTTON.DELETE' | translate}}&nbsp;{{'TOOLTIP.BUTTON.PROGRAM' | translate}}"-->
+<!--         [openDelay]="openTooltipDelay"-->
+<!--         [class.disabled]="!selectedProgramViewTmp"-->
+<!--         (click)="test(DialogModeEnum.DELETE)"></i>-->
+    </div>
+  }
+</div>
+@if (selectedProgramSetTmp) {
+  <div class="d-flex flex-column flex-grow-1 overflow-auto table-config">
+    <ng-template #contextMenuTemplate>
+      @let buttonPrefix = 'SHARED.BUTTON.';
+      <div class="dropdown-menu show ddm-config fs-{{fontSize()}}-cm-config"
+           (click)="$event.stopPropagation()"
+           (dblclick)="$event.stopPropagation()"
+           (contextmenu)="$event.stopPropagation(); $event.preventDefault()">
+        <div class="text-center px-1 disable-highlight-text text-nowrap">{{'CONTEXTMENU.PROGRAM' | translate:{value: selectedProgramViewTmp?.id} }}</div>
+        <div class="dropdown-divider"></div>
+        <button ngbDropdownItem
+                (click)="onActionProgram(DialogModeEnum.VIEW, selectedProgramTmp); tableP.onHiddenContextMenu()">
+          <i class="bi bi-eye"></i> {{(buttonPrefix + DialogModeEnum.VIEW | translate)}}</button>
+        <button *aviAuthAccess="[UserRoleAppEnum.ADMIN_OMIRUP, UserRoleAppEnum.OMIRUP, UserRoleAppEnum.OPERATOR]"
+                ngbDropdownItem
+                (click)="onShowProgram(selectedProgramTmp); tableP.onHiddenContextMenu()">
+          <i class="bi bi-file-earmark-text"></i> {{(buttonPrefix + DialogModeEnum.VIEW | translate) +
+        ' ' + ('BUTTON.PROGRAM-FILE' | translate)}}</button>
+        <button *aviAuthAccess="[UserRoleAppEnum.ADMIN_OMIRUP, UserRoleAppEnum.OMIRUP]"
+                ngbDropdownItem
+                (click)="onShowCertificate(selectedProgramTmp); tableP.onHiddenContextMenu()">
+          <i class="bi bi-filetype-json"></i> {{(buttonPrefix + DialogModeEnum.VIEW | translate) +
+        ' ' + ('BUTTON.CERTIFICATE-FILE' | translate)}}</button>
+        <button *aviAuthAccess="[UserRoleAppEnum.ADMIN_OMIRUP, UserRoleAppEnum.OMIRUP, UserRoleAppEnum.OPERATOR]"
+                ngbDropdownItem
+                (click)="onActionProgram(DialogModeEnum.EDIT, selectedProgramTmp); tableP.onHiddenContextMenu()">
+          <i class="bi bi-pencil-square"></i> {{(buttonPrefix + DialogModeEnum.EDIT | translate) +
+        ' ' + ('TOOLTIP.BUTTON.PROGRAM' | translate)}}</button>
+        <button *aviAuthAccess="[UserRoleAppEnum.ADMIN_OMIRUP, UserRoleAppEnum.OMIRUP, UserRoleAppEnum.OPERATOR]"
+                ngbDropdownItem
+                (click)="onActionProgram(DialogModeEnum.DOWNLOAD, selectedProgramTmp); tableP.onHiddenContextMenu()">
+          <i class="bi bi-download"></i> {{(buttonPrefix + DialogModeEnum.DOWNLOAD | translate) +
+        ' ' + ('TOOLTIP.BUTTON.PROGRAM' | translate)}}</button>
+      </div>
+    </ng-template>
+    <div class="d-flex filter-space-config fs-6 justify-content-between px-2">
+      <div class="d-flex justify-content-start">
+        <span class="align-content-center">{{'TABLE.PROGRAM.CURRENT-PROGRAM-SET' | translate: {value: selectedProgramSetTmp.id} }}</span>
+        <span class="align-content-center">,&nbsp;{{'TABLE.PROGRAM.SET-VERSION-NUMBER' | translate: {value: selectedProgramSetTmp.versionNumber} }}</span>
+        <span class="align-content-center">,&nbsp;{{infoFromProgramSet()}}</span>
+      </div>
+      <span class="align-content-center">{{'TABLE.PROGRAM.TOTAL-PROGRAM' | translate: {value: programViewListTmp.length} }}</span>
+    </div>
+    <avi-table #tableP
+               class="d-flex flex-column overflow-auto flex-grow-1 fs-{{fontSize()}}-t-config"
+               [tableSize]="TABLE_SIZE.Small"
+               [objectListInput]="programViewListTmp"
+               [objectShowFieldListInput]="programViewFieldList()"
+               [textIfObjectListIsEmptyInput]="programViewTextTable()"
+               [selectedObjectInput]="selectedProgramViewTmp"
+               [contextMenuTemplate]="contextMenuTemplate"
+               (selectedObjectOutput)="onSelectProgramView($event)"
+    ></avi-table>
+  </div>
+} @else {
+  <h5 class="d-flex flex-column justify-content-center align-items-center text-warning flex-grow-1">
+    {{ 'TABLE.PROGRAM.NEED-SELECT-SET' | translate}}
+  </h5>
+}

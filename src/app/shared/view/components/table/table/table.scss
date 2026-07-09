@@ -1,0 +1,39 @@
+.active {
+  filter: brightness(0.8);
+}
+.i-reload-config {
+  color: black;
+}
+.show-filter {
+  .bi-funnel {
+    opacity: 0;
+  }
+  .bi-funnel-fill {
+    opacity: 1;
+  }
+  &:hover .bi-funnel {
+    opacity: 1;
+  }
+  .i-filter-config:hover {
+    transform: scale(1.3);
+  }
+  .i-filter-config.active {
+    transform: scale(1.3);
+    opacity: 1;
+  };
+}
+.i-sort-config {
+  opacity: 0;
+  &.active {
+    opacity: 1;
+  }
+}
+
+
+.active.bg-conf {
+  opacity: 0.1;
+}
+
+.data-cell-config {
+  background-color: rgb(247, 247, 247);
+}

@@ -1,0 +1,31 @@
+.text-old-version-config {
+  color: var(--news-user-version-color);
+}
+.text-version-config {
+  color: var(--tag-text-color);
+}
+.text-new-version-config {
+  color: var(--news-current-version-color);
+}
+.news-board-config {
+  padding: 10px 10px 4px 10px;
+  border-radius: 3px;
+  background-color: var(--news-board-bg-color);
+  box-shadow: 0 0 15px 0 inset var(--black-50-color);
+  min-height: 150px;
+}
+.tag{
+  background-color: var(--tag-color);
+  border-radius: 30px;
+}
+
+.test1 {
+  min-width: 80px;
+  max-width: 80px;
+}
+
+.line {
+  border-right: 2px solid var(--tag-line-color);
+  height: 100%;
+  border-radius: 1px;
+}

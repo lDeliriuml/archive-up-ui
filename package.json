@@ -1,0 +1,61 @@
+{
+  "name": "cncparchiveui",
+  "version": "0.0.0",
+  "scripts": {
+    "ng": "ng",
+    "start": "ng serve",
+    "build": "ng build --configuration bazis2 --base-href=/cncparchive/",
+    "build-auth": "ng build --configuration bazis2-auth --base-href=/cncparchive/",
+    "build-test": "ng build --configuration testbazis --base-href=/cncparchive/",
+    "build-test-auth": "ng build --configuration testbazis-auth --base-href=/cncparchive/",
+    "t-update": "ngx-translate-extract --input ./src --output public/i18n/ru.json public/i18n/en.json --sort --format namespaced-json",
+    "test": "ng test",
+    "node": "nvm use 24.14.0"
+  },
+  "prettier": {
+    "overrides": [
+      {
+        "files": "*.html",
+        "options": {
+          "parser": "angular"
+        }
+      }
+    ]
+  },
+  "private": true,
+  "dependencies": {
+    "@angular/common": "^20.3.17",
+    "@angular/compiler": "^20.3.17",
+    "@angular/core": "^20.3.17",
+    "@angular/forms": "^20.3.17",
+    "@angular/platform-browser": "^20.3.17",
+    "@angular/router": "^20.3.17",
+    "@ng-bootstrap/ng-bootstrap": "^19.0.1",
+    "@ngx-translate/core": "^17.0.0",
+    "@popperjs/core": "^2.11.8",
+    "@tinyhttp/content-disposition": "^2.2.4",
+    "bootstrap": "^5.3.6",
+    "bootstrap-icons": "^1.13.1",
+    "class-transformer": "^0.5.1",
+    "material-design-icons-iconfont": "^6.7.0",
+    "ngx-filesaver": "^21.0.0",
+    "ngx-translate-multi-http-loader": "^20.0.0",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "~7.8.0",
+    "tslib": "^2.3.0"
+  },
+  "devDependencies": {
+    "@angular/build": "^20.3.19",
+    "@angular/cli": "^20.3.19",
+    "@angular/compiler-cli": "^20.3.17",
+    "@angular/localize": "^20.3.17",
+    "@types/jasmine": "~5.1.0",
+    "jasmine-core": "~5.8.0",
+    "karma": "~6.4.0",
+    "karma-chrome-launcher": "~3.2.0",
+    "karma-coverage": "~2.2.0",
+    "karma-jasmine": "~5.1.0",
+    "karma-jasmine-html-reporter": "~2.1.0",
+    "typescript": "~5.8.2"
+  }
+}

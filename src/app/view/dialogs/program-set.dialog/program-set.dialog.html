@@ -1,0 +1,190 @@
+<ng-template #numberInput let-fieldName="fieldName">
+  <avi-number-input class="col"
+                    [uniqId]="uuid"
+                    [translateKey]="tKey"
+                    [fieldName]="fieldName"
+                    [fieldValue]="getFcValue(fieldName)"
+                    [isDisabled]="getFcDisabled(fieldName)"
+                    [isRequired]="getFcRequired(fieldName)"
+                    [isSmall]="true"
+                    (fieldValueChange)="setFcValue(fieldName, $event)"></avi-number-input>
+</ng-template>
+<ng-template #textInput let-fieldName="fieldName" let-optionalButtons="optionalButtons" let-isTextArea="isTextArea">
+  <avi-text-input class="col"
+                  [uniqId]="uuid"
+                  [translateKey]="tKey"
+                  [fieldName]="fieldName"
+                  [fieldValue]="getFcValue(fieldName)"
+                  [isDisabled]="getFcDisabled(fieldName)"
+                  [isRequired]="getFcRequired(fieldName)"
+                  [isSmall]="true"
+                  [isTextArea]="isTextArea ?? false"
+                  [optionalButtons]="optionalButtons ?? []"
+                  (fieldValueChange)="setFcValue(fieldName, $event)"></avi-text-input>
+</ng-template>
+<ng-template #selectInput let-fieldName="fieldName" let-itemList="itemList" let-readOnly="readOnly">
+  <avi-select-search class="col"
+                     [uniqId]="uuid"
+                     [fieldName]="fieldName"
+                     [translateKey]="tKey"
+                     [itemList]="itemList"
+                     [selectedItemInList]="getFcValue(fieldName)"
+                     [isDisabled]="getFcDisabled(fieldName)"
+                     [isRequired]="getFcRequired(fieldName)"
+                     [isSmall]="true"
+                     [isReadOnly]="readOnly ?? false"
+                     (selectedItemChange)="setFcValue(fieldName, $event)"></avi-select-search>
+</ng-template>
+<ng-template #selectFiles let-fieldName="fieldName" let-formControl="formControl">
+  <avi-select-files class="col"
+                    [uniqId]="uuid"
+                    [fieldName]="fieldName"
+                    [translateKey]="tKey"
+                    [fileList]="getFcValue(formControl)"
+                    [isDisabled]="getFcDisabled(formControl)"
+                    [isRequired]="getFcRequired(formControl)"
+                    [isMultiple]="true"
+                    [isSmall]="true"
+                    [acceptedFileTypeList]="[FileUpExtendEnum.JSON, FileUpExtendEnum.MPF]"
+                    (fileListChange)="verifyFileList(formControl, $event)"></avi-select-files>
+</ng-template>
+<ng-template #selectDate let-fieldName="fieldName">
+  <avi-select-date class="col"
+                  [uniqId]="uuid"
+                  [translateKey]="tKey"
+                  [fieldName]="fieldName"
+                  [fieldValue]="getFcValue(fieldName)"
+                  [isDisabled]="getFcDisabled(fieldName)"
+                  [isRequired]="getFcRequired(fieldName)"
+                  [isSmall]="true"
+                  (fieldValueChange)="setFcValue(fieldName, $event)"></avi-select-date>
+</ng-template>
+<div class="modal-header justify-content-center dialog-header-config">
+  <h3 class="m-0 text-center">{{'DIALOG.PROGRAM-SET.' + dialogMode | translate}}</h3>
+</div>
+<div class="modal-body dialog-body-config">
+  @if (programJournalTableIsShow()) {
+    <app-program-journal class="d-flex flex-column mb-2 bg-light p-1"
+                         [(selectedProgramJournalView)]="selectedProgramJournalView"></app-program-journal>
+  }
+  @if (programTableIsShow()) {
+    <div class="d-flex flex-column mb-2 bg-light p-1">
+      <h4>{{'TABLE.PROGRAM.TITLE' | translate}}:</h4>
+      <avi-table class="d-flex flex-column overflow-auto flex-grow-1 table-config mb-1 border border-black"
+                 [tableSize]="TABLE_SIZE.Small"
+                 [objectListInput]="programList()"
+                 [objectShowFieldListInput]="programFieldList()"
+                 [textIfObjectListIsEmptyInput]="programTextTable()"
+      ></avi-table>
+    </div>
+  }
+  @let uuid = uniqId();
+  @let tKey = 'INPUT.PROGRAM-SET';
+  @let eie = EmptyInputEnum;
+  <form class="d-flex flex-column gap-2" [formGroup]="fgProgramSet">
+    <div class="d-flex justify-content-between align-items-end gap-3">
+      <ng-container *ngTemplateOutlet="numberInput;
+              context: {fieldName:  FgProgramSetEnum.ID}"></ng-container>
+      <ng-container *ngTemplateOutlet="numberInput;
+              context: {fieldName:  FgProgramSetEnum.JOURNALENTRYID}"></ng-container>
+      <ng-container *ngTemplateOutlet="numberInput;
+              context: {fieldName:  FgProgramSetEnum.VERSIONNUMBER}"></ng-container>
+      <ng-container *ngTemplateOutlet="selectDate;
+              context: {fieldName:  FgProgramSetEnum.CREATEDAT}"></ng-container>
+      <ng-container *ngTemplateOutlet="selectDate;
+              context: {fieldName:  FgProgramSetEnum.MODIFIEDAT}"></ng-container>
+    </div>
+    <div class="d-flex justify-content-between align-items-end gap-3">
+      <ng-container *ngTemplateOutlet="textInput;
+              context: {fieldName:  FgProgramSetEnum.IZDELIE}"></ng-container>
+      <ng-container *ngTemplateOutlet="textInput;
+              context: {fieldName:  FgProgramSetEnum.OBOZNDSE, optionalButtons: [eie.NT]}"></ng-container>
+      <ng-container *ngTemplateOutlet="textInput;
+              context: {fieldName:  FgProgramSetEnum.NAIMDSE}"></ng-container>
+      <ng-container *ngTemplateOutlet="textInput;
+              context: {fieldName:  FgProgramSetEnum.OBOZNOSN, optionalButtons: [eie.NT]}"></ng-container>
+      <ng-container *ngTemplateOutlet="textInput;
+              context: {fieldName:  FgProgramSetEnum.NAIMOSN}"></ng-container>
+    </div>
+    <div class="d-flex justify-content-between align-items-end gap-3">
+      <ng-container *ngTemplateOutlet="textInput;
+              context: {fieldName:  FgProgramSetEnum.ZAKAZ}"></ng-container>
+      <ng-container *ngTemplateOutlet="textInput;
+              context: {fieldName:  FgProgramSetEnum.KODZATRAT}"></ng-container>
+      <ng-container *ngTemplateOutlet="textInput;
+              context: {fieldName:  FgProgramSetEnum.NOMOPER, optionalButtons: [eie.NT]}"></ng-container>
+      <ng-container *ngTemplateOutlet="textInput;
+              context: {fieldName:  FgProgramSetEnum.OBOZNTP, optionalButtons: [eie.NT]}"></ng-container>
+      <ng-container *ngTemplateOutlet="selectInput;
+              context: {fieldName:  FgProgramSetEnum.STATUS, itemList: statusList(), readOnly: true}"></ng-container>
+    </div>
+    <div class="d-flex justify-content-between gap-3 align-items-end">
+      <ng-container *ngTemplateOutlet="selectInput;
+              context: {fieldName:  FgProgramSetEnum.RAZRAB, itemList: userList()}"></ng-container>
+      <ng-container *ngTemplateOutlet="selectInput;
+              context: {fieldName:  FgProgramSetEnum.MACHINE, itemList: machineList()}"></ng-container>
+      <ng-container *ngTemplateOutlet="selectInput;
+              context: {fieldName:  FgProgramSetEnum.DEPARTMENT, itemList: departmentList()}"></ng-container>
+      <ng-container *ngTemplateOutlet="selectFiles;
+              context: {fieldName: getTKeyForSelectedFile(), formControl: FgProgramSetEnum.PROGRAMS}"></ng-container>
+    </div>
+    <div class="d-flex justify-content-between align-items-end">
+      <ng-container *ngTemplateOutlet="textInput;
+              context: {fieldName:  FgProgramSetEnum.DESCRIPTION, isTextArea: true}"></ng-container>
+    </div>
+    <p class="text-end m-0 disable-highlight-text">{{'SHARED.INPUT.REQUIRED-INPUT-FIELDS' | translate}}</p>
+  </form>
+</div>
+<div class="modal-footer dialog-footer-config justify-content-end gap-1">
+  @let inProgressTmp = inProgress();
+  @let isChangeFg = isChangeFgProgramSet();
+  @switch (dialogMode) {
+    @case (DialogModeEnum.ADD) {
+      <button *aviAuthAccess="[UserRoleAppEnum.ADMIN_OMIRUP, UserRoleAppEnum.OMIRUP]"
+              class="btn btn-success border-dark"
+              [class.btn-outline-secondary]="fgProgramSet.invalid"
+              [disabled]="fgProgramSet.invalid || inProgressTmp"
+              (click)="onAdd()">{{'SHARED.BUTTON.ADD' | translate}}</button>
+    }
+    @case (DialogModeEnum.COPY) {
+      <button *aviAuthAccess="[UserRoleAppEnum.ADMIN_OMIRUP, UserRoleAppEnum.OMIRUP]"
+              class="btn btn-success border-dark"
+              [class.btn-outline-secondary]="fgProgramSet.invalid"
+              [disabled]="fgProgramSet.invalid || inProgressTmp"
+              (click)="onAdd()">{{'SHARED.BUTTON.SAVE' | translate}}</button>
+    }
+    @case (DialogModeEnum.CREATE) {
+      <button *aviAuthAccess="[UserRoleAppEnum.ADMIN_OMIRUP, UserRoleAppEnum.OMIRUP]"
+              class="btn btn-success border-dark"
+              [class.btn-outline-secondary]="fgProgramSet.invalid"
+              [disabled]="fgProgramSet.invalid || inProgressTmp"
+              (click)="onAdd()">{{'SHARED.BUTTON.CREATE' | translate}}</button>
+    }
+    @case (DialogModeEnum.EDIT) {
+      <button *aviAuthAccess="[UserRoleAppEnum.ADMIN_OMIRUP, UserRoleAppEnum.OMIRUP, UserRoleAppEnum.OPERATOR]"
+              class="btn btn-success border-dark"
+              [class.btn-outline-secondary]="fgProgramSet.invalid || !isChangeFg"
+              [disabled]="fgProgramSet.invalid || inProgressTmp || !isChangeFg"
+              (click)="onClickEdit()">{{'SHARED.BUTTON.SAVE' | translate}}</button>
+    }
+    @case (DialogModeEnum.DOWNLOAD) {
+      <button *aviAuthAccess="[UserRoleAppEnum.ADMIN_OMIRUP]"
+              class="btn btn-info border-dark"
+              [disabled]="inProgressTmp"
+              (click)="onClickDownload()">{{'BUTTON.DOWNLOAD-UP-CERT-LIST' | translate}}</button>
+      <button *aviAuthAccess="[UserRoleAppEnum.ADMIN_OMIRUP, UserRoleAppEnum.OMIRUP, UserRoleAppEnum.OPERATOR]"
+              class="btn btn-info border-dark"
+              [disabled]="inProgressTmp"
+              (click)="onClickDownload(true)">{{'BUTTON.DOWNLOAD-UP-LIST' | translate}}</button>
+    }
+    @case (DialogModeEnum.DELETE) {
+      <button *aviAuthAccess="[UserRoleAppEnum.ADMIN_OMIRUP]"
+              class="btn btn-danger border-dark"
+              [disabled]="inProgressTmp"
+              (click)="onClickDelete()">{{'SHARED.BUTTON.DELETE' | translate}}</button>
+    }
+  }
+  <button class="btn btn-secondary border-dark"
+          ngbAutofocus
+          (click)="onClickCancel()">{{'SHARED.BUTTON.CANCEL' | translate}}</button>
+</div>

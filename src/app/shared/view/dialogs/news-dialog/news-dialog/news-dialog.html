@@ -1,0 +1,41 @@
+<div class="modal-header d-flex justify-content-center dialog-header-config">
+  <h3 class="m-0 text-center">{{'SHARED.DIALOG.NEWS.TITLE' | translate}}</h3>
+</div>
+<div class="modal-body d-flex flex-column dialog-body-config">
+  <div class="d-flex mb-1 gap-3 justify-content-center">
+    <span class="tag">
+      📌{{'SHARED.DIALOG.NEWS.TEXT.CURRENT-VERSION' | translate}}
+        <span class="text-new-version-config fw-bold">&nbsp;{{currentAppVersion()}}</span>
+    </span>
+    <span class="tag">
+    🕘{{'SHARED.DIALOG.NEWS.TEXT.OLD-VERSION' | translate}}
+      <span class="fw-bold"
+            [class.text-new-version-config]="userAppVersion() == currentAppVersion()"
+            [class.text-old-version-config]="userAppVersion() != currentAppVersion()">&nbsp;{{userAppVersion()}}</span>
+    </span>
+  </div>
+  <div class="d-flex flex-column overflow-auto news-board-config">
+    @for (news of allNews(); track news.descriptionList; let isLastNews = $last) {
+      <div class="d-flex gap-1">
+        <div class="d-flex flex-column test1">
+          <span class="tag fw-semibold text-center"
+                [class.text-new-version-config]="news.version == currentAppVersion()"
+                [class.text-version-config]="news.version != currentAppVersion()">{{news.version}}</span>
+          @if (!isLastNews) {
+            <span class="line mt-1 mb-3 align-self-center"></span>
+          }
+        </div>
+        <div class="d-flex flex-column">
+          <span class="fw-semibold">{{showNewsDate(news.date)}}</span>
+          @for(description of news.descriptionList; track $index; let isLastDescription = $last){
+            <span class="fs-6" [class.mb-2]="isLastDescription">{{description}}</span>
+          }
+        </div>
+      </div>
+    }
+  </div>
+</div>
+<div class="modal-footer d-flex justify-content-end dialog-footer-config">
+  <button class="btn btn-secondary border-dark"
+          (click)="onClose()">{{'SHARED.BUTTON.CLOSE' | translate}}</button>
+</div>

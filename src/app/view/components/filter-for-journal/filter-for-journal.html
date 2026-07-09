@@ -1,0 +1,92 @@
+@let uuid = uniqId();
+@let hideTooltip = tooltipIsHide();
+@let tKey = 'INPUT.PROGRAM-JOURNAL';
+<ng-template #numberInput let-fieldName="fieldName">
+  <avi-number-input class="col"
+                    [uniqId]="uuid"
+                    [translateKey]="tKey"
+                    [fieldName]="fieldName"
+                    [fieldValue]="getFcValue(fieldName)"
+                    [isSmall]="true"
+                    (fieldValueChange)="setFcValue(fieldName, $event)"></avi-number-input>
+</ng-template>
+<ng-template #textInput let-fieldName="fieldName">
+  <avi-text-input class="col"
+                  [uniqId]="uuid"
+                  [translateKey]="tKey"
+                  [fieldName]="fieldName"
+                  [fieldValue]="getFcValue(fieldName)"
+                  [isSmall]="true"
+                  (fieldValueChange)="setFcValue(fieldName, $event)"></avi-text-input>
+</ng-template>
+<ng-template #selectInput let-fieldName="fieldName" let-itemList="itemList" let-readOnly="readOnly">
+  <avi-select-search class="col"
+                     [uniqId]="uuid"
+                     [fieldName]="fieldName"
+                     [translateKey]="tKey"
+                     [itemList]="itemList"
+                     [selectedItemInList]="getFcValueFromList(fieldName, itemList)"
+                     [isSmall]="true"
+                     [isReadOnly]="readOnly ?? false"
+                     (selectedItemChange)="setFcValueFromList(fieldName, $event, itemList)"></avi-select-search>
+</ng-template>
+
+<div ngbAccordion>
+  <div ngbAccordionItem class="accordion-config">
+    <div ngbAccordionHeader>
+      @let isActive = filterIsActive();
+      <button ngbAccordionButton class="m-0 p-1"
+              [class.filter-is-set-config]="isActive">
+        <div class="d-flex flex-grow-1 justify-content-between">
+          <span>{{'TABLE.PROGRAM-JOURNAL.FILTER' | translate}}</span>
+          @if (isActive) {
+            <i class="bi bi-x-square me-3 clear-all-button-config"
+               type="button"
+               [ngbTooltip]="('SHARED.TOOLTIP.BUTTON.CLEAR-FILTER' | translate)"
+               [openDelay]="openTooltipDelay"
+               [closeDelay]="closeTooltipDelay"
+               [disableTooltip]="hideTooltip"
+               [container]="'body'"
+               [placement]="'top'"
+               (click)="resetFg(); $event.stopPropagation()">
+            </i>
+          } @else {
+            <i class="bi bi-funnel me-3 clear-all-button-config"
+               [ngbTooltip]="('SHARED.TOOLTIP.BUTTON.INPUT-FILTER' | translate)"
+               [openDelay]="openTooltipDelay"
+               [closeDelay]="closeTooltipDelay"
+               [disableTooltip]="hideTooltip"
+               [container]="'body'"
+               [placement]="'top'">
+            </i>
+          }
+        </div>
+      </button>
+      <div class="d-flex justify-content-between align-items-end gap-1 m-0 p-1">
+        <ng-container *ngTemplateOutlet="selectInput;
+              context: {fieldName:  FgProgramJournalSearchEnum.STATEID, itemList: stateList(), readOnly: true}"></ng-container>
+        <ng-container *ngTemplateOutlet="selectInput;
+              context: {fieldName:  FgProgramJournalSearchEnum.RAZRABID, itemList: razrabList(), readOnly: true}"></ng-container>
+        <ng-container *ngTemplateOutlet="textInput;
+              context: {fieldName:  FgProgramJournalSearchEnum.OBOZNDSE}"></ng-container>
+        <ng-container *ngTemplateOutlet="textInput;
+              context: {fieldName:  FgProgramJournalSearchEnum.OBOZNOSN}"></ng-container>
+        <ng-container *ngTemplateOutlet="textInput;
+              context: {fieldName:  FgProgramJournalSearchEnum.OBOZNTP}"></ng-container>
+        <ng-container *ngTemplateOutlet="textInput;
+              context: {fieldName:  FgProgramJournalSearchEnum.NOMOPER}"></ng-container>
+      </div>
+    </div>
+    <div ngbAccordionCollapse>
+      <div ngbAccordionBody class="d-flex flex-column gap-1 m-0 p-1">
+        <div class="d-flex justify-content-center align-items-end gap-1">
+          <span>ТУТ БУДУТ ОСТАЛЬНЫЕ ФИЛЬТРЫ</span>
+        </div>
+<!--        <div class="d-flex justify-content-between align-items-end gap-1">-->
+<!--          <ng-container *ngTemplateOutlet="numberInput;-->
+<!--              context: {fieldName:  FgProgramJournalSearchEnum.ID}"></ng-container>-->
+<!--        </div>-->
+      </div>
+    </div>
+  </div>
+</div>
